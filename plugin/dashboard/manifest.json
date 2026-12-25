@@ -1,0 +1,9 @@
+{
+  "name": "lobby-multiplayer",
+  "label": "Build Lobby",
+  "description": "Open a live build lobby, invite people by code, and let the master brain sort ideas into tasks",
+  "version": "1.0.8",
+  "icon": "Organization",
+  "tab": {"hidden": true},
+  "api": "plugin_api.py"
+}

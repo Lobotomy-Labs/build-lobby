@@ -1,0 +1,28 @@
+name: lobby suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  attack-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the 12-scenario adversarial suite
+        run: |
+          python3 --version
+          git --version
+          python3 skills/lobby-multiplayer/scripts/attack_lock.py
+      - name: Offline demo (stubbed brain + worker, no model calls)
+        run: python3 examples/demo.py --offline
+      - name: Upload artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lobby-attack-artifacts
+          path: /tmp/lobby-attack-*
+          if-no-files-found: ignore

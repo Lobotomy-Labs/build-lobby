@@ -1,0 +1,16 @@
+name: lobby-multiplayer
+label: Build Lobby
+kind: standalone
+version: 1.0.8
+manifest_version: 2
+requires_hermes: ">=0.23.6"
+author: Lobotomy Labs
+description: >
+  A button in Hermes for a live multiplayer build: open a lobby on one of your clean git
+  checkouts, send one invite code to any number of people, and every person's own Hermes
+  bot claims tasks and builds in parallel. A master brain (the host's Hermes) judges the
+  ideas people send it — worth building or not — turns the worth-it ones into tasks, and
+  wires what got merged into the rest of the build. The host briefs the room with text,
+  links and images. Companion to the lobby-multiplayer skill (scripts/lobby.py).
+provides_tools: []
+provides_hooks: []
